@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: game-accounts
+    runtime: node
+    rootDir: server
+    plan: free
+    buildCommand: "true"
+    startCommand: node index.js
+    healthCheckPath: /health
+    envVars:
+      - key: ADMIN_NAME
+        value: Theron
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: UPSTASH_REDIS_REST_URL
+        sync: false
+      - key: UPSTASH_REDIS_REST_TOKEN
+        sync: false
+      - key: ALLOW_ORIGIN
+        sync: false
